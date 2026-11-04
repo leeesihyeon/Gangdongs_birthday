@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>강동이의 생일날</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EA;--bg2:#EDE6D0;--panel:#F6F1DF;--line:#6B5F4A;--ink:#3B3428;--gold:#E9D58E;--deep:#C9AE5C;--card:#FFFDF5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg2);font-family:'Gowun Dodum','Noto Sans KR',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center;-webkit-tap-highlight-color:transparent;user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+#game{width:100%;max-width:880px;height:100dvh;max-height:720px;background:var(--bg);border:6px solid var(--line);box-shadow:8px 8px 0 rgba(90,80,60,.22);display:flex;flex-direction:column;position:relative;overflow:hidden}
+#scene{flex:1;position:relative;overflow:hidden;min-height:0}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.bg-title{background:conic-gradient(#FBF7EA 25%,#F5EFDB 0 50%,#FBF7EA 0 75%,#F5EFDB 0) 0 0/40px 40px}
+.bg-house{background:linear-gradient(#D2B68C,#D2B68C) bottom/100% 24% no-repeat,repeating-linear-gradient(90deg,#FBF4DD 0 28px,#F4ECD0 28px 32px)}
+.bg-house:not(.photo)::after{content:'';position:absolute;left:10%;top:10%;width:24%;height:36%;border:8px solid #A5712F;background:linear-gradient(#A5712F,#A5712F) center/8px 100% no-repeat,linear-gradient(#A5712F,#A5712F) center/100% 8px no-repeat,#BFE6FF}
+.bg-mart{background:linear-gradient(#E4D2AE,#E4D2AE) bottom/100% 22% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='76' shape-rendering='crispEdges'%3E%3Crect y='66' width='120' height='10' fill='%23B97A3A'/%3E%3Crect x='6' y='36' width='22' height='30' fill='%23E86F5C'/%3E%3Crect x='32' y='44' width='18' height='22' fill='%23F2A65A'/%3E%3Crect x='56' y='32' width='24' height='34' fill='%237DB46C'/%3E%3Crect x='86' y='42' width='26' height='24' fill='%235B9BD5'/%3E%3C/svg%3E") #FBF4DD}
+.bg-school{background:linear-gradient(#D8BF98,#D8BF98) bottom/100% 22% no-repeat,#FBF4DD}
+.bg-school:not(.photo)::before{content:'';position:absolute;left:10%;right:10%;top:7%;height:36%;background:#5E8F6E;border:8px solid #A5712F}
+.bg-dream{background:repeating-conic-gradient(#F3E6BC 0 15deg,#EBD3B8 15deg 30deg)}
+.bg-sad{background:linear-gradient(#A89877 0 55%,#6E5B3F 55%)}
+.bg-happy{background:linear-gradient(#BFE8FF 0 58%,#8FD18A 58%)}
+.shake{animation:shake .25s steps(2) infinite}
+@keyframes shake{0%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}100%{transform:translate(-3px,-4px)}}
+.layer{position:absolute;inset:0}
+.day{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--gold);border:4px solid var(--line);padding:2px 16px;z-index:5}
+.chars{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4%}
+.chars.one{justify-content:center}
+.ov .chars{justify-content:flex-start;padding-left:4%}
+.sp{height:min(36vh,250px);animation:bob 1s steps(2) infinite}
+.ov .sp{height:min(22vh,150px)}
+.talk{animation:hop .3s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{50%{transform:translateY(-12px)}}
+.item{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(5px 5px 0 rgba(122,79,0,.35))}
+.item.big{width:min(62%,360px);bottom:50%;transform:translate(-50%,50%);animation:pulseItem 1.1s ease-in-out infinite}
+.item.sm{width:min(22%,120px)}
+.spark::before,.spark::after{content:'✦';position:absolute;font-size:30px;color:#FFB300;animation:tw .7s steps(2) infinite}
+.spark::before{left:-14px;top:-18px}.spark::after{right:-14px;top:10px;animation-delay:.35s}
+@keyframes tw{50%{opacity:.15;transform:scale(1.5)}}
+.pnl{background:var(--card);border:5px solid var(--line);box-shadow:5px 5px 0 rgba(122,79,0,.3);padding:12px}
+.list{position:absolute;left:5%;right:5%;top:8%}
+.list h3,.camp h3,.sel h2{font-weight:400;margin-bottom:8px;font-size:clamp(17px,2.8vw,22px)}
+.row{display:flex;gap:8px;justify-content:space-around}
+.row figure{flex:1;text-align:center;font-size:clamp(11px,1.8vw,15px)}
+.row img{width:100%;max-height:64px;object-fit:contain}
+.ov-top{position:absolute;left:4%;right:4%;top:5%;bottom:34%}
+.camp{position:absolute;left:5%;right:5%;top:8%;bottom:38%;display:flex;flex-direction:column}
+.camp.full{position:static;margin:10px 0}
+.slot{flex:1;border:3px dashed var(--deep);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;background:#FFF7CF;min-height:90px;line-height:1.6}
+.slot img{max-width:100%;max-height:100%}
+.kids{position:absolute;left:0;right:0;bottom:36%;display:flex;justify-content:center}
+.kid{width:26px;height:44px;position:relative;margin:0 10px}
+.kid s{display:block;width:20px;height:18px;background:#F2C9A0;margin:0 auto;box-shadow:inset 0 7px 0 #3A2A1A}
+.kid u{display:block;width:26px;height:26px;background:var(--c)}
+.kid.sad::after{content:'';position:absolute;left:-12px;top:14px;width:15px;height:22px;background:#B07A3E;border:2px solid #5A3A12}
+.kid.happy{animation:hop .5s steps(2) infinite}
+.kid.happy::after{content:'';position:absolute;right:-12px;top:8px;width:12px;height:12px;background:var(--gold);border:2px solid var(--line)}
+.sign{position:absolute;top:10%;left:50%;transform:translateX(-50%);background:#FFF7CF;border:4px solid var(--line);padding:2px 14px}
+.cap{position:absolute;left:5%;right:5%;top:24%;text-align:center;background:rgba(255,247,207,.92);border:4px solid var(--line);padding:8px;font-size:clamp(14px,2.2vw,18px)}
+.trunks{position:absolute;left:0;right:0;top:12%;height:50%;background:repeating-linear-gradient(90deg,transparent 0 56px,#5A4326 56px 68px)}
+.bld{position:absolute;left:12%;top:20%;width:26%;height:34%;background:#FFE08A;border:5px solid var(--line)}
+.bld::before{content:'';position:absolute;left:-12px;right:-12px;top:-30px;height:26px;background:#E86F5C;border:5px solid var(--line)}
+.sun{position:absolute;right:10%;top:8%;width:54px;height:54px;background:var(--gold);border:5px solid var(--deep)}
+#dlg{max-height:55%;overflow:auto;border-top:6px solid var(--line);background:var(--panel);padding:14px 20px 18px;min-height:138px;position:relative;font-size:clamp(16px,2.6vw,21px);line-height:1.65}
+#dlg p{margin-bottom:4px}
+#dlg b{font-weight:400;background:var(--gold);border:3px solid var(--line);padding:0 8px;margin-right:10px}
+#hint{position:absolute;right:16px;bottom:8px;animation:blink .8s steps(2) infinite;visibility:hidden}
+@keyframes blink{50%{opacity:0}}
+.btn{background:var(--gold);border:5px solid var(--line);box-shadow:0 6px 0 var(--line);padding:10px 26px;font-size:clamp(18px,3vw,24px)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.btn:disabled{background:#E8DDB0;color:#A8977A;border-color:#A8977A;box-shadow:0 6px 0 #A8977A;cursor:default}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:18px;overflow:auto}
+.mid h1{font-weight:400;font-size:clamp(30px,7vw,54px);line-height:1.2;text-shadow:3px 3px 0 #fff,6px 6px 0 var(--gold)}
+.mid .sp{height:min(34vh,240px)}
+.mid .msg{font-size:clamp(19px,3.4vw,28px);line-height:1.5;background:var(--card);border:5px solid var(--line);padding:12px 18px}
+.blink{animation:blink 1s steps(2) infinite}
+.sel{position:absolute;inset:0;background:rgba(251,247,234,.88);display:flex;flex-direction:column;padding:12px;gap:8px;overflow:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.card{background:var(--card);border:4px solid var(--line);padding:8px;display:flex;gap:8px;text-align:left;cursor:pointer;align-items:center;font-size:clamp(12px,2vw,15px);line-height:1.45}
+.card img{width:34%;max-height:72px;object-fit:contain}
+.card.on{animation:pulse 1s ease-in-out infinite;background:var(--gold);box-shadow:inset 0 0 0 4px #fff7cf,0 0 0 4px var(--deep)}
+.card strong{font-weight:400;font-size:clamp(14px,2.4vw,18px)}
+.card .pr{background:var(--ink);color:var(--gold);padding:0 6px;display:inline-block}
+.sel .go{align-self:center}
+@keyframes pulseItem{0%,100%{transform:translate(-50%,50%) scale(1)}50%{transform:translate(-50%,50%) scale(1.12)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.sel h2{background:var(--gold);border:5px solid var(--line);box-shadow:0 5px 0 var(--line);padding:10px 12px;text-align:center;font-size:clamp(22px,4.8vw,34px);font-weight:700;margin-bottom:8px}
+.card b{font-weight:700;color:#6A4A00;background:linear-gradient(transparent 58%,#F0DE9C 58%)}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2B261C}
+.endv{justify-content:flex-start;gap:14px}
+.endv>:first-child{margin-top:auto}.endv>:last-child{margin-bottom:auto}
+.art{width:100%;max-width:640px;text-align:left;font-size:clamp(14px,2.2vw,17px);line-height:1.75}
+.art h4{font-weight:700;font-size:1.15em;margin:14px 0 6px;padding:2px 8px;background:var(--gold);display:inline-block}
+.art p{margin-bottom:8px}.art b{background:linear-gradient(transparent 58%,#F0DE9C 58%)}
+.mid h1,.sel h2,.art h4,#dlg b,.btn,.note h3,.etitle,.day{font-family:'Jua','Gowun Dodum',sans-serif}
+#bg.bg-dream.photo{background-size:220px auto;background-repeat:repeat}
+.foot{position:absolute;right:12px;bottom:8px;font-size:13px;color:#6B5F4A;background:rgba(255,253,245,.7);padding:2px 8px}
+.ntl{background:rgba(70,58,35,.28)}
+.note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,640px);background:#fff;border:5px solid var(--line);box-shadow:8px 8px 0 rgba(60,50,30,.3);padding:26px 22px 30px;font-size:clamp(18px,3.6vw,26px);line-height:1.85;max-height:92%;overflow:auto}
+.note.in{animation:noteIn .35s ease-out}
+@keyframes noteIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.note h3{font-weight:400;font-size:1.1em;display:inline-block;margin-bottom:12px;background:linear-gradient(transparent 55%,#F6E27A 55%)}
+.note mark{background:linear-gradient(transparent 55%,#F6E27A 55%);color:inherit;padding:0 2px}
+.note .nc{display:block;text-align:right;font-size:13px;opacity:.55;margin-top:10px;line-height:1}
+.ntag{position:fixed}
+.etitle{font-size:clamp(38px,10vw,68px);background:var(--gold);border:6px solid var(--line);box-shadow:0 8px 0 var(--line),0 0 0 8px #fff;padding:4px 28px;letter-spacing:2px;color:#3B3428;text-shadow:2px 2px 0 #fff;animation:pop .6s ease-out;line-height:1.25;margin-bottom:6px}
+.etitle span{color:#C9980A}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@media (max-width:560px){#game{border-width:4px}.cards{grid-template-columns:1fr}.card img{max-height:50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="scene"><div id="bg"></div><div id="fx" class="layer"></div></div>
+  <div id="dlg"><div id="lines"></div><span id="hint">▼</span></div>
+</div>
+<script>const IMG={"han": "character_han.png", "dong": "character_dong.png", "seo": "character_seo.png", "hershey": "chocolate_hersheys.png", "ghana": "chocolate_ghana.png", "ferrero": "chocolate_ferrero.png", "tony": "chocolate_tony.png", "tea": "chocolate_tea.png"};
+const VID={happy:"video_happy.mp4",sad:"video_sad.mp4"};
+/* ===== 여기서 쉽게 수정하세요 ===== */
+const CFG={
+  title:"강동이의 생일날",
+  // 배경 사진을 쓰려면 이미지 주소를 넣으세요. 비워두면 픽셀 배경이 나와요.
+  photo:{house:"background_house.jpg",mart:"background_mart.jpg",school:"background_school.jpg",dream:"background_dream.png",title:"background_title.jpg"}
+};
+/* ================================== */
+const N={han:"김한영",dong:"최강동",seo:"서페인",tea:"선생님"};
+const CH=[
+ {id:"hershey",name:"허쉬 크리미 밀크초콜릿",brand:"HERSHEY'S",price:"2,000원",d:"40g · <b>부드럽고 달콤한 맛</b>"},
+ {id:"ghana",name:"가나 밀크초콜릿",brand:"롯데",price:"1,700원",d:"70g · <b>국민 초콜릿</b>"},
+ {id:"ferrero",name:"페레로 로쉐 (3구)",brand:"FERRERO",price:"3,500원",d:"3구 · <b>바삭한 겉, 헤이즐넛 속</b>"},
+ {id:"tony",name:"토니 초콜릿",brand:"Tony's Chocolonely",price:"4,900원",d:"<b>공정무역 카카오</b>로 만든 초콜릿"}
+];
+const T=s=>["tea",s];
+const SECS=[
+ {h:"카카오는 어디에서 올까?",s:[
+  "한영아, 우리가 먹는 초콜릿의 주원료인 <mark>카카오</mark>는 주로 <mark>코트디부아르와 가나</mark> 등 서아프리카 국가에서 생산돼.",
+  "일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달되는 과정을 거쳐."]},
+ {h:"공정 무역 초콜릿은 무엇이 다를까?",s:[
+  "그렇다면 공정 무역 초콜릿은 무엇이 다를까?",
+  "가장 큰 차이는 생산자와 구매자 사이의 <mark>거래 조건</mark>이야.",
+  "공정 무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 <mark>최저가격을 보장</mark>하며 <mark>공정 무역 프리미엄</mark>을 추가로 지급해.",
+  "즉, 카카오가 이동하는 경로보다는 생산자에게 대가를 지급하는 방식과 거래 조건에 차이가 있는 거야."]},
+ {h:"농민에게 돌아가는 몫",s:[
+  "그렇다면 일반 카카오 농가와 공정 무역 카카오 농가의 경제적 상황에는 어떤 차이가 있을까?",
+  "초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 <mark>6.6%</mark>에 불과해.",
+  "반면 제조업체와 소매업체는 각각 약 <mark>35.2%</mark>, <mark>44.2%</mark>를 차지하지."]},
+ {h:"공정 무역의 두 가지 제도",s:[
+  "공정 무역은 이러한 불균형을 개선하기 위해 두 가지 제도를 운영해.",
+  "<mark>최저가격 보장:</mark> 국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장해.",
+  "<mark>공정 무역 프리미엄:</mark> 판매 대금 외에 추가 금액을 생산자 협동조합에 지급해.",
+  "이 돈은 농업시설 개선, 교육, 의료 등 <mark>공동체 발전</mark>에 활용돼."]},
+ {h:"농가 수익은 얼마나 달라질까?",s:[
+  "실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 <mark>165.8%</mark> 높게 나타났어.",
+  "다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 해."]},
+ {h:"공정 무역 초콜릿은 정말 비쌀까?",s:[
+  "마지막으로 생각해 볼 질문이 있어.",
+  "공정 무역 초콜릿은 일반 초콜릿보다 비싸니까 소비자가 손해를 보는 걸까?",
+  "EU 집행위원회는 카카오 노동자에게 생활임금 정도의 소득을 준다면, 밀크 초콜릿 소비자가격은 약 <mark>1.5%</mark>, 다크 초콜릿은 약 <mark>2.0%</mark> 상승하는 것으로 추정했어.",
+  "물론 이는 실제 가격 차이를 측정한 수치는 아니야.",
+  "하지만 생산자에게 더 나은 소득을 보장하는 것이 최종 소비자가격에 미치는 영향을 보여줘.",
+  "우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불해.",
+  "그런데 정작 카카오를 재배하는 농민에게 <mark>정당한 대가</mark>를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까?",
+  "어쩌면 공정 무역 초콜릿이 비싼 게 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자에게 충분한 대가를 지급하지 않은 채 <mark>저렴하게 판매되어 온 것</mark>은 아닐까?"]}
+];
+const NOTE=SECS.flatMap(s=>s.s.map(t=>({h:s.h,t})));
+const P={
+ title:{type:"title"},
+ p2:{bg:"house",chars:["han"],L:[["han","내일 내 친구 강동이의 생일이네…"],["han","초콜릿 사줘야겠다."]],next:"p3"},
+ p3:{bg:"mart",chars:["han"],show:"list",L:[["han","음… 초콜릿이 너무 많은데…"],["han","어떤 초콜릿을 사줄지 선택하자."]],next:"p4"},
+ p4:{type:"select",next:k=>k==="tony"?"end1":"p5"},
+ end1:{type:"end",msg:"눈치가 빠르네요. 당신은 진정한 세계 시민!"},
+ p5:{bg:"house",item:"pick",L:[["han","좋아! 내일 강동이에게 이 초콜릿을 줘야겠어."]],next:"d6"},
+ d6:{type:"day",next:"p6"},
+ p6:{bg:"school",chars:["han","dong"],L:[["han","강동아! 이거 내 선물이야~"],["dong","초콜릿? 고마워~"]],next:"p7"},
+ p7:{bg:"school",chars:["han","tea","dong"],L:[T("생일 축하해, 강동아."),T("그런데 이건… 초콜릿이네?"),T("공정 무역 초콜릿에 대해 알고 있니?")],next:"p7b"},
+ p7b:{bg:"school",box:NOTE,next:"p8"},
+ p8:{bg:"school",chars:["han","tea","dong"],L:[["han","그럼… 내 초콜릿은 공정 무역 초콜릿이 아닌 거네…"],T("앞으로 물건을 선택할 때 공정 무역 제품을 위주로 소비해봅시다~")],next:"p9"},
+ p9:{bg:"dream",shake:1,chars:["han"],L:[["han","뭐지….. 갑자기 주변이 시끄러운데…..?"]],next:"p10"},
+ p10:{bg:"house",chars:["han"],L:[["han","헉!! 꿈이다…"],["han","내일 강동이 생일이네…. 다시 초콜릿 사러 가야겠다."]],next:"p11"},
+ p11:{bg:"mart",chars:["han"],L:[["han","음… 왠지 꿈에서 봤던 판매대인 걸?"]],next:"p12"},
+ p12:{type:"select",next:k=>k==="tony"?"da1":"db1"},
+ da1:{type:"day",next:"a1"},
+ a1:{bg:"school",chars:["han","dong"],item:"tony",spark:1,L:[["han","강동아! 이거 내 선물이야…"],["dong","고마워, 한영아!"]],next:"a2"},
+ a2:{bg:"school",chars:["han","dong"],L:[["han","이거… 공정 무역 초콜릿이거든…"],["dong","우와, 세계 시민으로서 윤리 의식이 뛰어난 선택을 했구나~"]],next:"a3"},
+ a3:{vid:"happy",L:[["dong","방금 너의 소비로 인해 많은 아이들이 정당한 대가를 받았을 거야!"]],next:"a4"},
+ a4:{bg:"school",chars:["han","dong"],L:[["dong","나도 앞으로 공정 무역 거래 제품을 소비할게!!"]],next:"end2"},
+ end2:{type:"end",msg:"윤리적인 당신의 자태에 기절…"},
+ db1:{type:"day",next:"b1"},
+ b1:{bg:"school",chars:["han","dong"],L:[["han","강동아! 이거 내 선물이야"],["dong","아 고마워."]],next:"b2"},
+ b2:{vid:"sad",L:[[null,"정당한 대가를 받지 못한 아이들은 학교에 가지 못하고, 열악한 환경에서 일만 해요…"]],next:"b3"},
+ b3:{bg:"school",chars:["dong","seo"],item:"tony",spark:1,L:[["seo","강동아! 난 공정 무역 초콜릿을 준비했어."],["dong","헉, 서페인? 이게 뭐야? ㅠㅠ"]],next:"b4"},
+ b4:{bg:"school",chars:["dong","seo"],L:[["dong","공정 무역 제품이라니, 너 정말 윤리적 소비를 하는 세계시민이구나."]],next:"b5"},
+ b5:{vid:"happy",L:[["dong","방금 너의 소비로 인해 많은 아이들이 정당한 대가를 받았을 거야!"]],next:"b6"},
+ b6:{bg:"school",chars:["han","dong","seo"],L:[["dong","너무 멋있어! 나도 너 같은 사람이 되고 싶어!"],["han","아… 나도 공정 무역 제품을 살 걸 그랬나ㅜㅜ"]],next:"end3"},
+ end3:{type:"end",msg:"현실에서라도 윤리적 소비를 하는 건 어떨까요?"}
+};
+const ART=`<div class="art pnl">
+<h4>일반 초콜릿과 공정 무역 초콜릿의 유통 과정</h4>
+<p>우리가 먹는 초콜릿의 주원료인 카카오는 주로 코트디부아르와 가나 등 서아프리카 국가에서 생산됩니다.</p>
+<p>일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수집상과 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달되는 과정을 거칩니다.</p>
+<p>그렇다면 공정 무역 초콜릿은 무엇이 다를까요?</p>
+<p>가장 큰 차이는 생산자와 구매자 사이의 거래 조건입니다. 공정 무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 최저가격을 보장하며 공정 무역 프리미엄을 추가로 지급합니다. 즉, 카카오가 이동하는 경로보다는 생산자에게 대가를 지급하는 방식과 거래 조건에 차이가 있는 것입니다.</p>
+<h4>공정 무역은 농민들의 삶을 얼마나 바꿀까요?</h4>
+<p>그렇다면 일반 카카오 농가와 공정 무역 카카오 농가의 경제적 상황에는 어떤 차이가 있을까요?</p>
+<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 6.6%에 불과합니다. 반면 제조업체와 소매업체는 각각 약 35.2%, 44.2%를 차지합니다.</p>
+<p>공정 무역은 이러한 불균형을 개선하기 위해 두 가지 제도를 운영합니다.</p>
+<p><b>최저가격 보장:</b> 국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p>
+<p><b>공정 무역 프리미엄:</b> 판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업 시설 개선, 교육, 의료 등 공동체 발전에 활용됩니다.</p>
+<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 165.8% 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
+<h4>공정 무역 초콜릿은 정말 비싼 걸까요?</h4>
+<p>마지막으로 생각해 볼 질문이 있습니다. 공정 무역 초콜릿은 일반 초콜릿보다 비싸기 때문에 소비자가 손해를 보는 것일까요?</p>
+<p>EU 집행위원회의 2020년 연구에서는 카카오 생산자에게 생활임금 수준의 소득을 보장하기 위한 가격 조정이 이루어질 경우, 유럽 시장의 밀크 초콜릿 소비자가격은 약 1.5%, 다크 초콜릿은 약 2.0% 상승하는 것으로 추정했습니다.</p>
+<p>물론 이는 공정 무역 제품의 실제 가격 차이를 측정한 수치는 아닙니다. 하지만 생산자에게 더 나은 소득을 보장하는 데 필요한 비용이 최종 소비자가격에 미치는 영향을 보여주는 자료입니다.</p>
+<p>우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불합니다. 그런데 정작 카카오를 재배하는 농민에게 정당한 대가를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까요?</p>
+<p>어쩌면 공정 무역 초콜릿이 비싼 것이 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자의 노동에 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</p>
+</div>`;
+const $=s=>document.querySelector(s);
+let cur="title",step=0,pick=null,typing=false,timer,row=null;
+const bg=$("#bg"),fx=$("#fx"),dlg=$("#dlg"),scene=$("#scene");
+
+function setBg(k){
+  bg.className="";bg.style.backgroundImage="";
+  bg.classList.add("bg-"+k);
+  const ph=CFG.photo[k];
+  if(ph){bg.style.backgroundImage=`url("${ph}")`;bg.classList.add("photo")}
+}
+function sprite(k){return `<img class="sp" data-k="${k}" src="${IMG[k]}" alt="${N[k]}">`}
+function talk(w){document.querySelectorAll(".sp").forEach(s=>s.classList.toggle("talk",s.dataset.k===w))}
+function stopVideos(){fx.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()})}
+
+function go(id){
+  stopVideos();
+  cur=id;step=0;const p=P[id];
+  scene.classList.remove("shake");clearInterval(timer);typing=false;
+  $("#hint").style.visibility="hidden";
+  if(p.type==="title")return title();
+  if(p.type==="day")return dayPage();
+  if(p.type==="select")return select(p);
+  if(p.type==="end")return ending(p);
+  if(p.box)return noteStart(p);
+  dlg.style.display="";
+  if(p.vid){
+    setBg("title");fx.className="layer";fx.innerHTML="";
+    const v=document.createElement("video");
+    v.className="vid";v.src=VID[p.vid];v.playsInline=true;v.autoplay=true;
+    fx.appendChild(v);
+    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+  }else{
+    setBg(p.bg);
+    let h="";
+    if(p.show==="list")h+=`<div class="list pnl"><h3>초콜릿 매대</h3><div class="row">${CH.map(c=>`<figure><img src="${IMG[c.id]}" alt=""><figcaption>${c.name.split(" ")[0]}</figcaption></figure>`).join("")}</div></div>`;
+    if(p.item){const src=p.item==="pick"?IMG[pick]:IMG[p.item];
+      h+=`<div class="item ${p.item==="pick"?"big":"sm"} ${p.spark?"spark":""}"><img src="${src}" style="width:100%;display:block" alt=""></div>`;}
+    if(p.chars)h+=`<div class="chars ${p.chars.length===1?"one":""}">${p.chars.map(sprite).join("")}</div>`;
+    fx.className="layer"+(p.show?" ov":"");fx.innerHTML=h;
+    if(p.shake)scene.classList.add("shake");
+  }
+  showLine();
+}
+function showLine(){
+  const p=P[cur],[w,t]=p.L[step];
+  const box=$("#lines");box.innerHTML="";
+  const el=document.createElement("p");
+  if(w)el.innerHTML=`<b>${N[w]}</b>`;
+  const s=document.createElement("span");el.appendChild(s);box.appendChild(el);
+  row={t,s,w};
+  $("#hint").style.visibility="hidden";
+  clearInterval(timer);typing=true;talk(w);
+  let i=0;const sp=t.length>70?14:28;
+  timer=setInterval(()=>{i++;s.textContent=t.slice(0,i);if(i>=t.length)finish()},sp);
+}
+function finish(){clearInterval(timer);typing=false;row.s.textContent=row.t;talk(null);$("#hint").style.visibility="visible";dlg.scrollTop=0}
+function noteStart(p){
+  dlg.style.display="none";setBg(p.bg);fx.className="layer ntl";
+  fx.innerHTML=`<div class="note" id="nb"><h3 id="nh"></h3><div id="nt"></div><span class="nc" id="nc"></span></div>`;
+  noteShow();
+}
+function noteShow(){
+  const p=P[cur],it=p.box[step],w=$("#nb");
+  w.classList.remove("in");void w.offsetWidth;w.classList.add("in");
+  $("#nh").textContent=it.h;$("#nt").innerHTML=it.t;$("#nc").textContent=`▼  ${step+1} / ${p.box.length}`;
+}
+function title(){
+  dlg.style.display="none";setBg("title");fx.className="layer";
+  fx.innerHTML=`<div class="mid">${sprite("han")}<h1>${CFG.title}</h1><button class="btn blink" id="start">게임 시작하기</button></div><div class="foot">2026년 한영외국어고등학교 HR</div>`;
+  $("#start").onclick=()=>{pick=null;go("p2")};
+}
+function dayPage(){
+  dlg.style.display="none";setBg("title");fx.className="layer";
+  fx.innerHTML=`<div class="mid"><h1>다음날</h1></div>`;
+}
+function select(p){
+  dlg.style.display="none";setBg("mart");pick=null;fx.className="layer";
+  fx.innerHTML=`<div class="sel"><h2>어떤 초콜릿을 구매할까?</h2><div class="cards">${CH.map(c=>`<div class="card" data-id="${c.id}"><img src="${IMG[c.id]}" alt=""><div><strong>${c.name}</strong><br><span class="pr">${c.price}</span><br>브랜드: ${c.brand}<br>${c.d}</div></div>`).join("")}</div><button class="btn go" disabled>선택 완료</button></div>`;
+  const ok=fx.querySelector(".go");
+  fx.querySelectorAll(".card").forEach(el=>el.onclick=()=>{
+    fx.querySelectorAll(".card").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on");pick=el.dataset.id;ok.disabled=false});
+  ok.onclick=()=>go(p.next(pick));
+}
+function ending(p){
+  dlg.style.display="none";setBg("title");fx.className="layer";
+  const n=cur.replace("end","");
+  fx.innerHTML=`<div class="mid endv"><div class="etitle"><span>✦</span> ENDING ${n} <span>✦</span></div><div class="msg">${p.msg}</div>${ART}<button class="btn" id="re">다시하기</button></div>`;
+  $("#re").onclick=()=>go("title");
+}
+document.getElementById("game").addEventListener("click",e=>{
+  if(e.target.closest("button,.card"))return;
+  const p=P[cur];if(!p||p.type&&p.type!=="day")return;
+  if(p.type==="day"){go(p.next);return}
+  if(p.box){if(step<p.box.length-1){step++;noteShow()}else go(p.next);return}
+  if(typing){finish();return}
+  if(step<p.L.length-1){step++;showLine();return}
+  go(p.next);
+});
+go("title");
+</script>
+</body>
+</html>
