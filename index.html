@@ -231,6 +231,64 @@ body{
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
+
+/* ===== Concise, responsive ending page ===== */
+.end-page{position:absolute;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#fff 0%,#F3F7FC 100%);padding:clamp(15px,3vw,28px);display:flex;flex-direction:column;align-items:center;gap:clamp(13px,2.2vh,20px);color:#263445}
+.end-header{width:100%;max-width:690px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #DCE5EF;padding-bottom:10px}
+.end-kicker{font-size:10px;font-weight:700;letter-spacing:.16em;color:#6482A5}
+.end-header .etitle{margin:0;padding:5px 13px;border-radius:6px;box-shadow:none;font-size:clamp(18px,3vw,25px);letter-spacing:.08em;animation:none}
+.end-hero{width:100%;max-width:690px;text-align:center;padding:clamp(3px,1vh,10px) 0 0}
+.end-story{display:inline-block;color:#29466B;font-size:clamp(15px,2.3vw,19px);font-weight:700;line-height:1.5;padding:6px 13px;border:1px solid #DCE5EF;border-radius:30px;background:#fff;margin-bottom:clamp(8px,1.5vh,14px)}
+.end-hero h1{font-family:'Gowun Dodum','Pretendard','Noto Sans KR',sans-serif;color:#172B4D;font-size:clamp(24px,4.4vw,36px);font-weight:700;letter-spacing:-.055em;line-height:1.25;margin-bottom:8px}
+.end-lead{max-width:600px;margin:auto;color:#52647B;font-size:clamp(13px,1.9vw,16px);line-height:1.7;word-break:keep-all}
+.end-principles{width:100%;max-width:690px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.end-principle{min-width:0;background:#fff;border:1px solid #DCE5EF;border-radius:10px;padding:12px 10px;text-align:center;box-shadow:0 5px 16px rgba(23,43,77,.045)}
+.end-icon{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:9px;background:#DCEEFF;color:#29466B;font-size:19px;font-weight:700}
+.end-principle h2{font-size:clamp(12px,1.8vw,15px);color:#172B4D;margin-bottom:5px}
+.end-principle p{font-size:clamp(10px,1.45vw,12px);line-height:1.5;color:#60738A;word-break:keep-all}
+.end-question{width:100%;max-width:690px;text-align:center;padding:13px 15px;background:#EAF5FD;border:1px solid #C9E5F8;border-left:4px solid #8CC8F0;border-radius:9px}
+.end-question>span{display:block;color:#4C91C3;font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:5px}
+.end-question h2{font-size:clamp(16px,2.7vw,21px);line-height:1.5;color:#172B4D;word-break:keep-all}
+.end-details{width:100%;max-width:690px;background:#fff;border:1px solid #DCE5EF;border-radius:10px;overflow:hidden}
+.end-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;color:#29466B;font-size:14px;font-weight:700}
+.end-details summary::-webkit-details-marker{display:none}
+.end-details summary span{color:#4C91C3;font-size:20px;line-height:1}
+.end-details[open] summary{border-bottom:1px solid #E8EEF5}
+.end-details-body{padding:clamp(12px,2.5vw,22px)}
+.end-details .art{width:100%;max-width:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:clamp(13px,1.9vw,15px);line-height:1.8}
+.end-details .art h4{display:block;width:fit-content;max-width:100%;margin:18px 0 8px;font-size:1.08em}
+.end-details .art p{margin:0 0 10px;word-break:keep-all}
+.end-footer{width:100%;max-width:690px;display:flex;justify-content:center;padding-bottom:2px}
+.end-restart{min-width:150px;min-height:46px}
+@media(max-width:560px){
+  .end-page{gap:11px;padding:13px 13px max(14px,env(safe-area-inset-bottom))}
+  .end-header{padding-bottom:8px}
+  .end-kicker{font-size:9px}
+  .end-hero{padding-top:0}
+  .end-story{font-size:14px;margin-bottom:7px;padding:5px 11px}
+  .end-hero h1{font-size:clamp(23px,7vw,30px);margin-bottom:5px}
+  .end-lead{font-size:12px;line-height:1.55}
+  .end-principles{gap:6px}
+  .end-principle{padding:9px 6px;border-radius:8px}
+  .end-icon{width:25px;height:25px;font-size:16px;margin-bottom:5px}
+  .end-principle h2{font-size:11px;line-height:1.35}
+  .end-principle p{font-size:9px;line-height:1.4}
+  .end-question{padding:10px 11px}
+  .end-question h2{font-size:15px;line-height:1.45}
+  .end-details summary{padding:10px 12px;font-size:13px}
+  .end-details-body{padding:12px}
+  .end-details .art{font-size:13px;line-height:1.75}
+  .end-details .art h4{margin-top:15px}
+  .end-restart{width:100%;min-height:44px}
+}
+@media(max-height:650px) and (min-width:561px){
+  .end-page{gap:9px;padding:12px 20px}
+  .end-hero h1{font-size:28px}
+  .end-lead{font-size:13px}
+  .end-principle{padding:8px}
+  .end-question{padding:9px 12px}
+}
+
 /* Fair-trade interactive information cards */
 .ft-shell{position:absolute;z-index:3;inset:9px 9px 7px;display:flex;flex-direction:column;min-height:0;background:rgba(243,247,252,.98);border:1px solid #DCE5EF;border-radius:12px;box-shadow:0 12px 30px rgba(23,43,77,.14);overflow:hidden}
 .ft-head{padding:10px 14px 8px;background:#fff;border-bottom:1px solid #DCE5EF}
@@ -462,7 +520,27 @@ function select(p){
 function ending(p){
   dlg.style.display="none";setBg("title");fx.className="layer";
   const n=cur.replace("end","");
-  fx.innerHTML=`<div class="mid endv"><div class="etitle"><span>✦</span> ENDING ${n} <span>✦</span></div><div class="msg">${p.msg}</div>${ART}<button class="btn" id="re">다시하기</button></div>`;
+  fx.innerHTML=`<main class="end-page" aria-label="게임 엔딩">
+    <header class="end-header"><div class="end-kicker">THE CHOICE MATTERS</div><div class="etitle">ENDING ${n}</div></header>
+    <section class="end-hero">
+      <p class="end-story">${p.msg}</p>
+      <h1>작은 소비가 만드는 큰 변화.</h1>
+      <p class="end-lead">우리가 선택하는 초콜릿 하나에도 누군가의 노동과 삶이 담겨 있습니다.<br>그 선택이 조금 더 공정한 세상을 만드는 시작이 될 수 있습니다.</p>
+    </section>
+    <section class="end-principles" aria-label="공정무역의 핵심 가치">
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">↔</span><h2>공정한 거래</h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">♻</span><h2>지속 가능한 소비</h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">✓</span><h2>윤리적 선택</h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>
+    </section>
+    <section class="end-question"><span>ONE LAST QUESTION</span><h2>당신이라면 다음번에 어떤 초콜릿을 선택하시겠습니까?</h2></section>
+    <details class="end-details">
+      <summary>공정무역에 대해 더 알아보기 <span aria-hidden="true">＋</span></summary>
+      <div class="end-details-body">${ART}</div>
+    </details>
+    <footer class="end-footer"><button class="btn end-restart" id="re">다시하기</button></footer>
+  </main>`;
+  const details=fx.querySelector(".end-details");
+  details.addEventListener("toggle",()=>{const icon=details.querySelector("summary span");icon.textContent=details.open?"−":"＋"});
   $("#re").onclick=()=>go("title");
 }
 document.getElementById("game").addEventListener("click",e=>{
