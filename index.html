@@ -192,7 +192,7 @@ body{
 .ntl{background:rgba(23,43,77,.28)}
 .art{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,24px);box-shadow:none}
 .art h4{color:var(--navy);background:var(--pale);border-radius:4px;padding:5px 10px}
-.art b{background:none}.art .art-highlight{background:linear-gradient(transparent 58%,var(--pale) 58%);color:inherit;padding:0 2px}.art .art-navy{color:#172B4D;font-weight:700}
+.art b{background:none}.art .art-highlight{background:linear-gradient(transparent 58%,var(--pale) 58%);color:var(--navy);padding:0 2px}.art .art-navy{color:#172B4D;font-weight:700}
 .etitle{
   color:#fff;background:var(--navy);border:1px solid var(--navy);border-radius:10px;
   box-shadow:0 8px 0 #0F203A,0 0 0 6px #fff;text-shadow:none;letter-spacing:.04em;
@@ -296,7 +296,7 @@ body{
 .end-principle{display:flex;flex-direction:column;justify-content:center;align-items:center}
 .end-icon{display:none!important}
 .end-principle h2{margin:0 0 7px;font-size:clamp(12px,1.8vw,15px);line-height:1.45}
-.end-highlight{display:inline;padding:0 .08em;background:linear-gradient(transparent 57%,#DCEEFF 57%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.end-highlight{display:inline;padding:0 .08em;background:linear-gradient(transparent 57%,#DCEEFF 57%);color:#172B4D;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .end-principle p:empty{display:none}
 .end-principle p{margin:0}
 .end-details{overflow:visible;flex:0 0 auto}
@@ -402,7 +402,7 @@ const INFO_CARDS=[
 {id:"01",title:"카카오는 어디에서 올까?",intro:"초콜릿의 시작은 카카오 농가입니다. 일반 무역과 공정무역의 차이는 생산자와 구매자 사이의 거래 조건에 있습니다.",stats:[["주요 생산국","코트디부아르 · 가나"],["핵심 차이","거래 조건"]],
 details:`<p>초콜릿의 주원료인 <strong>카카오</strong>는 주로 <strong>코트디부아르와 가나</strong> 등 <span class="art-highlight">서아프리카 국가</span>에서 생산됩니다.</p><h4>일반적인 유통 과정</h4><div class="ft-flow"><span>카카오 농민</span><i>→</i><span>중간 수출업체</span><i>→</i><span>가공업체</span><i>→</i><span>제조기업</span><i>→</i><span>소비자</span></div><p>일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달됩니다.</p><h4>공정무역은 무엇이 다를까요?</h4><p>공정무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 <strong>최저가격을 보장</strong>하며 <strong>공정무역 프리미엄</strong>을 추가로 지급합니다.</p><p>즉, 카카오가 이동하는 경로 자체보다 생산자에게 대가를 지급하는 방식과 거래 조건에 차이가 있습니다.</p>`},
 {id:"02",title:"농민에게 돌아가는 몫은?",intro:"초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 6.6%입니다. 공정무역은 여러 제도를 통해 이 불균형을 개선하고자 합니다.",stats:[["카카오 농민","약 6.6%"],["제조업체","약 35.2%"],["소매업체","약 44.2%"],["농가 수익 연구","165.8% 높게"]],
-details:`<p>초콜릿 산업의 가치 배분 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 <span class="art-highlight">약 6.6%</span>입니다. 제조업체는 약 <strong>35.2%</strong>, 소매업체는 약 <strong>44.2%</strong>를 차지합니다.</p><div class="ft-bars"><div><label>카카오 농민 <b>6.6%</b></label><span><i style="width:6.6%"></i></span></div><div><label>제조업체 <b>35.2%</b></label><span><i style="width:35.2%"></i></span></div><div><label>소매업체 <b>44.2%</b></label><span><i style="width:44.2%"></i></span></div></div><h4>공정무역의 두 가지 제도</h4><div class="ft-rule"><b>01 · 최저가격 보장</b><p>국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p></div><div class="ft-rule"><b>02 · 공정무역 프리미엄</b><p>판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업시설 개선, 교육, 의료 등 <strong>공동체 발전</strong>에 활용됩니다.</p></div><h4>가나대학교 ISSER 연구 결과</h4><div class="ft-highlight"><b>165.8%</b><span>공정무역 인증 농가의 <span class="art-highlight">농업 수익</span>이 비교 대상 일반 농가보다 높게 나타난 수치</span></div><p>다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>`},
+details:`<p>초콜릿 산업의 가치 배분 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 <span class="art-highlight">약 6.6%</span>입니다. 제조업체는 약 35.2%, 소매업체는 약 44.2%를 차지합니다.</p><div class="ft-bars"><div><label>카카오 농민 <b>6.6%</b></label><span><i style="width:6.6%"></i></span></div><div><label>제조업체 <b>35.2%</b></label><span><i style="width:35.2%"></i></span></div><div><label>소매업체 <b>44.2%</b></label><span><i style="width:44.2%"></i></span></div></div><h4>공정무역의 두 가지 제도</h4><div class="ft-rule"><b>01 · 최저가격 보장</b><p>국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p></div><div class="ft-rule"><b>02 · 공정무역 프리미엄</b><p>판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업시설 개선, 교육, 의료 등 <strong>공동체 발전</strong>에 활용됩니다.</p></div><h4>가나대학교 ISSER 연구 결과</h4><div class="ft-highlight"><b>165.8%</b><span>공정무역 인증 농가의 <span class="art-highlight">농업 수익</span>이 비교 대상 일반 농가보다 높게 나타난 수치</span></div><p>다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>`},
 {id:"03",title:"공정무역 초콜릿은 정말 비쌀까?",intro:"생산자에게 생활임금 수준의 소득을 보장할 때, EU 집행위원회는 소비자가격의 상승 폭을 제한적으로 추정했습니다.",stats:[["밀크 초콜릿","약 1.5% 상승"],["다크 초콜릿","약 2.0% 상승"]],
 details:`<h4>EU 집행위원회 연구 결과</h4><p>카카오 노동자에게 생활임금 정도의 소득을 준다면, 밀크 초콜릿 소비자가격은 약 <strong>1.5%</strong>, 다크 초콜릿은 약 <strong>2.0%</strong> 상승하는 것으로 추정했습니다.</p><div class="ft-price"><div><span>밀크 초콜릿</span><b>+1.5%</b><i><em style="width:50%"></em></i></div><div><span>다크 초콜릿</span><b>+2.0%</b><i><em style="width:66.67%"></em></i></div></div><h4>이 수치의 의미와 한계</h4><p>이는 생산자에게 더 나은 소득을 보장하는 것이 최종 소비자가격에 미치는 영향을 보여주는 <strong>추정치</strong>입니다. 실제 시장에서 관찰된 공정무역 제품과 일반 제품의 가격 차이를 측정한 수치는 아닙니다.</p><p>우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불합니다. 그런데 정작 카카오를 재배하는 농민에게 <strong>정당한 대가</strong>를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까요?</p><div class="ft-question">어쩌면 공정무역 초콜릿이 비싼 게 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자에게 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</div>`}
 ];
@@ -448,11 +448,11 @@ const ART=`<div class="art">
 <section class="art-section">
 <h4>2. 공정 무역은 농민들의 삶을 얼마나 바꿀까요?</h4>
 <p>그렇다면 일반 카카오 농가와 공정 무역 카카오 농가의 경제적 상황에는 어떤 차이가 있을까요?</p>
-<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 <span class="art-highlight">약 6.6%</span>에 불과합니다. 반면 제조업체와 소매업체는 각각 약 <strong>35.2%</strong>, <strong>44.2%</strong>를 차지합니다.</p>
+<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 <span class="art-highlight">약 6.6%</span>에 불과합니다. 반면 제조업체와 소매업체는 각각 약 35.2%, 44.2%를 차지합니다.</p>
 <p>공정 무역은 이러한 불균형을 개선하기 위해 두 가지 제도를 운영합니다.</p>
 <p><b><span class="art-highlight">최저가격 보장</span>:</b> 국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p>
 <p><b><span class="art-highlight">공정 무역 프리미엄</span>:</b> 판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업 시설 개선, 교육, 의료 등 공동체 발전에 활용됩니다.</p>
-<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 <span class="art-highlight">농업 수익</span>이 비교 대상 일반 농가보다 <strong>165.8%</strong> 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
+<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 <span class="art-highlight">농업 수익</span>이 비교 대상 일반 농가보다 165.8% 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
 </section>
 <section class="art-section">
 <h4>3. 공정 무역 초콜릿은 정말 비싼 걸까요?</h4>
