@@ -465,7 +465,7 @@ const ART=`<div class="art">
 </div>`;
 
 const $=s=>document.querySelector(s);
-let cur="title",step=0,pick=null,typing=false,timer,row=null;
+let cur="title",step=0,pick=null,typing=false,timer,row=null,videoPageEnteredAt=0;
 const bg=$("#bg"),fx=$("#fx"),dlg=$("#dlg"),scene=$("#scene");
 
 function setBg(k){
@@ -491,6 +491,7 @@ function go(id){
   if(p.box)return noteStart(p);
   dlg.style.display="";
   if(p.vid){
+    videoPageEnteredAt=Date.now();
     setBg("title");fx.className="layer";fx.innerHTML="";
     const v=document.createElement("video");
     v.className="vid";v.src=VID[p.vid];v.playsInline=true;v.autoplay=true;
@@ -614,6 +615,7 @@ function ending(p){
 document.getElementById("game").addEventListener("click",e=>{
   if(e.target.closest("button,.card,.ft-shell"))return;
   const p=P[cur];if(!p||p.infoCards||p.type&&p.type!=="day")return;
+  if(p.vid&&Date.now()-videoPageEnteredAt<4000)return;
   if(p.type==="day"){go(p.next);return}
   if(p.box){if(step<p.box.length-1){step++;noteShow()}else go(p.next);return}
   if(typing){finish();return}
