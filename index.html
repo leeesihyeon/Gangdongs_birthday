@@ -246,7 +246,7 @@ body{
 .end-principle{min-width:0;background:#fff;border:1px solid #DCE5EF;border-radius:10px;padding:12px 10px;text-align:center;box-shadow:0 5px 16px rgba(23,43,77,.045)}
 .end-icon{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:9px;background:#DCEEFF;color:#29466B;font-size:19px;font-weight:700}
 .end-principle h2{font-size:clamp(12px,1.8vw,15px);color:#172B4D;margin-bottom:5px}
-.end-principle p{font-size:clamp(12px,1.65vw,14px);line-height:1.55;color:#42546B;word-break:keep-all}
+.end-principle p{font-size:clamp(13px,1.8vw,15px);line-height:1.55;color:#34465C;word-break:keep-all}
 .end-question{width:100%;max-width:690px;text-align:center;padding:13px 15px;background:#EAF5FD;border:1px solid #C9E5F8;border-left:4px solid #8CC8F0;border-radius:9px}
 .end-question>span{display:block;color:#4C91C3;font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:5px}
 .end-question h2{font-size:clamp(16px,2.7vw,21px);line-height:1.5;color:#172B4D;word-break:keep-all}
@@ -440,7 +440,7 @@ const P={
 const ART=`<div class="art">
 <section class="art-section">
 <h4>1. 일반 초콜릿과 공정 무역 초콜릿의 유통 과정</h4>
-<p>우리가 먹는 초콜릿의 주원료인 카카오는 주로 코트디부아르와 가나 등 서아프리카 국가에서 생산됩니다.</p>
+<p>우리가 먹는 초콜릿의 주원료인 카카오는 주로 코트디부아르와 가나 등 <span class="art-highlight">서아프리카 국가</span>에서 생산됩니다.</p>
 <p>일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수집상과 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달되는 과정을 거칩니다.</p>
 <p>그렇다면 공정 무역 초콜릿은 무엇이 다를까요?</p>
 <p>가장 큰 차이는 생산자와 구매자 사이의 거래 조건입니다. 공정 무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 최저가격을 보장하며 공정 무역 프리미엄을 추가로 지급합니다. 즉, 카카오가 이동하는 경로보다는 생산자에게 <span class="art-highlight">대가를 지급</span>하는 방식과 <span class="art-highlight">거래 조건</span>에 차이가 있는 것입니다.</p>
@@ -448,19 +448,19 @@ const ART=`<div class="art">
 <section class="art-section">
 <h4>2. 공정 무역은 농민들의 삶을 얼마나 바꿀까요?</h4>
 <p>그렇다면 일반 카카오 농가와 공정 무역 카카오 농가의 경제적 상황에는 어떤 차이가 있을까요?</p>
-<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 <strong>6.6%</strong>에 불과합니다. 반면 제조업체와 소매업체는 각각 약 <strong>35.2%</strong>, <strong>44.2%</strong>를 차지합니다.</p>
+<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 <span class="art-highlight">약 6.6%</span>에 불과합니다. 반면 제조업체와 소매업체는 각각 약 <strong>35.2%</strong>, <strong>44.2%</strong>를 차지합니다.</p>
 <p>공정 무역은 이러한 불균형을 개선하기 위해 두 가지 제도를 운영합니다.</p>
 <p><b><span class="art-highlight">최저가격 보장</span>:</b> 국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p>
 <p><b><span class="art-highlight">공정 무역 프리미엄</span>:</b> 판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업 시설 개선, 교육, 의료 등 공동체 발전에 활용됩니다.</p>
-<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 <strong>165.8%</strong> 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
+<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 <span class="art-highlight">농업 수익</span>이 비교 대상 일반 농가보다 <strong>165.8%</strong> 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
 </section>
 <section class="art-section">
 <h4>3. 공정 무역 초콜릿은 정말 비싼 걸까요?</h4>
-<p>마지막으로 생각해 볼 질문이 있습니다. 공정 무역 초콜릿은 일반 초콜릿보다 비싸기 때문에 소비자가 손해를 보는 것일까요?</p>
+<p>마지막으로 생각해 볼 질문이 있습니다. 공정 무역 초콜릿은 일반 초콜릿보다 비싸기 때문에 소비자가 <span class="art-highlight">손해</span>를 보는 것일까요?</p>
 <p>EU 집행위원회의 2020년 연구에서는 카카오 생산자에게 생활임금 수준의 소득을 보장하기 위한 가격 조정이 이루어질 경우, 유럽 시장의 밀크 초콜릿 소비자가격은 약 <strong>1.5%</strong>, 다크 초콜릿은 약 <strong>2.0%</strong> 상승하는 것으로 추정했습니다.</p>
 <p>물론 이는 공정 무역 제품의 실제 가격 차이를 측정한 수치는 아닙니다. 하지만 생산자에게 더 나은 소득을 보장하는 데 필요한 비용이 최종 소비자가격에 미치는 영향을 보여주는 자료입니다.</p>
 <p>우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불합니다. 그런데 정작 카카오를 재배하는 농민에게 정당한 대가를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까요?</p>
-<p>어쩌면 공정 무역 초콜릿이 비싼 것이 아니라, 지금까지 우리가 구매해 온 초콜릿이 <span class="art-navy">어쩌면 공정 무역 초콜릿이 비싼 것이 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자의 노동에 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</span></p>
+<p><span class="art-navy">어쩌면 공정 무역 초콜릿이 비싼 것이 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자의 노동에 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</span></p>
 </section>
 </div>`;
 
