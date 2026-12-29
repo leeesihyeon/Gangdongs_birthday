@@ -290,6 +290,36 @@ body{
   .end-question{padding:9px 12px}
 }
 
+
+/* Ending refinements: shared structure for ENDING 1, 2 and 3 */
+.end-hero h1 .end-title-line{display:block}
+.end-principle{display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.end-icon{display:none!important}
+.end-principle h2{margin:0 0 7px;font-size:clamp(12px,1.8vw,15px);line-height:1.45}
+.end-highlight{display:inline;padding:0 .08em;background:linear-gradient(transparent 57%,#DCEEFF 57%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.end-principle p:empty{display:none}
+.end-principle p{margin:0}
+.end-details{overflow:visible;flex:0 0 auto}
+.end-details-body{display:block;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;flex:0 0 auto}
+.end-details-body[hidden]{display:none!important}
+.end-details .art{display:block;width:100%;height:auto;overflow:visible}
+.end-details .art-section+.art-section{margin-top:clamp(16px,2.5vw,24px);padding-top:clamp(12px,2vw,18px);border-top:1px solid #E8EEF5}
+.end-details .art h4{margin:0 0 10px}
+.end-details .art p{margin:0 0 11px}
+.end-details .art strong{color:#172B4D;background:linear-gradient(transparent 58%,#DCEEFF 58%);font-weight:700}
+.end-details-toggle{min-height:48px}
+.end-details-toggle:focus-visible{outline:3px solid #8CC8F0;outline-offset:3px}
+@media(max-width:560px){
+  .end-hero h1 .end-title-line{display:block}
+  .end-principle{padding:10px 6px}
+  .end-principle h2{font-size:11px;line-height:1.4}
+  .end-principle p{font-size:9px;line-height:1.45}
+  .end-details-body{padding:12px}
+  .end-details .art{font-size:14px;line-height:1.85}
+  .end-details .art-section+.art-section{margin-top:18px;padding-top:15px}
+  .end-details .art h4{font-size:1.08em;line-height:1.5;white-space:normal}
+}
+
 /* Fair-trade interactive information cards */
 .ft-shell{position:absolute;z-index:3;inset:9px 9px 7px;display:flex;flex-direction:column;min-height:0;background:rgba(243,247,252,.98);border:1px solid #DCE5EF;border-radius:12px;box-shadow:0 12px 30px rgba(23,43,77,.14);overflow:hidden}
 .ft-head{padding:10px 14px 8px;background:#fff;border-bottom:1px solid #DCE5EF}
@@ -407,26 +437,33 @@ const P={
  b6:{bg:"school",chars:["han","dong","seo"],L:[["dong","너무 멋있어! 나도 너 같은 사람이 되고 싶어!"],["han","아… 나도 공정 무역 제품을 살 걸 그랬나ㅜㅜ"]],next:"end3"},
  end3:{type:"end",msg:"현실에서라도 윤리적 소비를 하는 건 어떨까요?"}
 };
-const ART=`<div class="art pnl">
+const ART=`<div class="art">
+<section class="art-section">
 <h4>일반 초콜릿과 공정 무역 초콜릿의 유통 과정</h4>
 <p>우리가 먹는 초콜릿의 주원료인 카카오는 주로 코트디부아르와 가나 등 서아프리카 국가에서 생산됩니다.</p>
 <p>일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수집상과 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달되는 과정을 거칩니다.</p>
 <p>그렇다면 공정 무역 초콜릿은 무엇이 다를까요?</p>
 <p>가장 큰 차이는 생산자와 구매자 사이의 거래 조건입니다. 공정 무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 최저가격을 보장하며 공정 무역 프리미엄을 추가로 지급합니다. 즉, 카카오가 이동하는 경로보다는 생산자에게 대가를 지급하는 방식과 거래 조건에 차이가 있는 것입니다.</p>
+</section>
+<section class="art-section">
 <h4>공정 무역은 농민들의 삶을 얼마나 바꿀까요?</h4>
 <p>그렇다면 일반 카카오 농가와 공정 무역 카카오 농가의 경제적 상황에는 어떤 차이가 있을까요?</p>
-<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 6.6%에 불과합니다. 반면 제조업체와 소매업체는 각각 약 35.2%, 44.2%를 차지합니다.</p>
+<p>초콜릿 산업의 가치 배분을 분석한 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 <strong>6.6%</strong>에 불과합니다. 반면 제조업체와 소매업체는 각각 약 <strong>35.2%</strong>, <strong>44.2%</strong>를 차지합니다.</p>
 <p>공정 무역은 이러한 불균형을 개선하기 위해 두 가지 제도를 운영합니다.</p>
 <p><b>최저가격 보장:</b> 국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p>
 <p><b>공정 무역 프리미엄:</b> 판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업 시설 개선, 교육, 의료 등 공동체 발전에 활용됩니다.</p>
-<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 165.8% 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
+<p>실제로 가나대학교 ISSER의 연구에서는 공정 무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 <strong>165.8%</strong> 높게 나타났습니다. 다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>
+</section>
+<section class="art-section">
 <h4>공정 무역 초콜릿은 정말 비싼 걸까요?</h4>
 <p>마지막으로 생각해 볼 질문이 있습니다. 공정 무역 초콜릿은 일반 초콜릿보다 비싸기 때문에 소비자가 손해를 보는 것일까요?</p>
-<p>EU 집행위원회의 2020년 연구에서는 카카오 생산자에게 생활임금 수준의 소득을 보장하기 위한 가격 조정이 이루어질 경우, 유럽 시장의 밀크 초콜릿 소비자가격은 약 1.5%, 다크 초콜릿은 약 2.0% 상승하는 것으로 추정했습니다.</p>
+<p>EU 집행위원회의 2020년 연구에서는 카카오 생산자에게 생활임금 수준의 소득을 보장하기 위한 가격 조정이 이루어질 경우, 유럽 시장의 밀크 초콜릿 소비자가격은 약 <strong>1.5%</strong>, 다크 초콜릿은 약 <strong>2.0%</strong> 상승하는 것으로 추정했습니다.</p>
 <p>물론 이는 공정 무역 제품의 실제 가격 차이를 측정한 수치는 아닙니다. 하지만 생산자에게 더 나은 소득을 보장하는 데 필요한 비용이 최종 소비자가격에 미치는 영향을 보여주는 자료입니다.</p>
 <p>우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불합니다. 그런데 정작 카카오를 재배하는 농민에게 정당한 대가를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까요?</p>
 <p>어쩌면 공정 무역 초콜릿이 비싼 것이 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자의 노동에 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</p>
+</section>
 </div>`;
+
 const $=s=>document.querySelector(s);
 let cur="title",step=0,pick=null,typing=false,timer,row=null;
 const bg=$("#bg"),fx=$("#fx"),dlg=$("#dlg"),scene=$("#scene");
@@ -542,36 +579,40 @@ function select(p){
 function ending(p){
   dlg.style.display="none";setBg("title");fx.className="layer";
   const n=cur.replace("end","");
+  const title=n==="1"
+    ? "카카오 생산자에게<br><span class=\"end-title-line\">정당한 대가가 지급되고 있을까요?</span>"
+    : "작은 소비가 만드는 큰 변화.";
+  const cards=n==="1"?`
+    <article class="end-principle"><h2><span class="end-highlight">공정 무역 초콜릿</span></h2><p>카카오 생산자에게 최저 수입 보장, 생산 시설 개선 지원</p></article>
+    <article class="end-principle"><h2><span class="end-highlight">6.6%</span></h2><p>일반 초콜릿 가격 중 카카오 농민에게 돌아가는 몫</p></article>
+    <article class="end-principle"><h2>가격 약 <span class="end-highlight">1.5%</span> 상승</h2><p></p></article>`: `
+    <article class="end-principle"><h2><span class="end-highlight">공정한 거래</span></h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
+    <article class="end-principle"><h2><span class="end-highlight">지속 가능한 소비</span></h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
+    <article class="end-principle"><h2><span class="end-highlight">윤리적 선택</span></h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>`;
   fx.innerHTML=`<main class="end-page" aria-label="게임 엔딩">
     <header class="end-header"><div class="end-kicker">${n==="1"?"2026년 한영외국어고등학교 HR":"THE CHOICE MATTERS"}</div><div class="etitle">ENDING ${n}</div></header>
     <section class="end-hero">
       <p class="end-story">${p.msg}</p>
-      <h1>${n==="1"?"카카오 생산자에게 정당한 대가가 지급되고 있을까요?":"작은 소비가 만드는 큰 변화."}</h1>
+      <h1>${title}</h1>
       ${n==="1"?"":'<p class="end-lead">우리가 선택하는 초콜릿 하나에도 누군가의 노동과 삶이 담겨 있습니다.<br>그 선택이 조금 더 공정한 세상을 만드는 시작이 될 수 있습니다.</p>'}
     </section>
-    <section class="end-principles" aria-label="공정무역의 핵심 가치">
-      ${n==="1"?`
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">↔</span><h2>공정 무역 초콜릿</h2><p>카카오 생산자에게 최저 수입을 보장하고 생산 시설 개선을 지원합니다.</p></article>
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">6.6%</span><h2>약 6.6%</h2><p>일반 초콜릿 가격 중 카카오 농민에게 돌아가는 몫</p></article>
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">1.5%</span><h2>가격 약 1.5% 상승</h2><p>카카오 생산자에게 적절한 임금을 보장할 경우 소비자가 부담하는 밀크 초콜릿 가격 상승분</p></article>`:`
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">↔</span><h2>공정한 거래</h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">♻</span><h2>지속 가능한 소비</h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">✓</span><h2>윤리적 선택</h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>`}
-    </section>
+    <section class="end-principles" aria-label="공정무역의 핵심 가치">${cards}</section>
     <section class="end-question"><h2>${n==="1"?"다음에 당신은 어떤 초콜릿을 선택하시겠습니까?":"당신이라면 다음번에 어떤 초콜릿을 선택하시겠습니까?"}</h2></section>
     <div class="end-details">
       <button type="button" class="end-details-toggle" aria-expanded="false" aria-controls="end-campaign-content">공정무역에 대해 더 알아보기 <span aria-hidden="true">＋</span></button>
-      <div class="end-details-body" id="end-campaign-content" hidden>${ART}</div>
+      <div class="end-details-body" id="end-campaign-content" style="display:none">${ART}</div>
     </div>
     <footer class="end-footer"><button class="btn end-restart" id="re">다시하기</button></footer>
   </main>`;
   const campaignToggle=fx.querySelector(".end-details-toggle");
-  const campaignContent=fx.querySelector(".end-details-body");
+  const campaignContent=fx.querySelector("#end-campaign-content");
   campaignToggle.addEventListener("click",()=>{
-    const expanded=campaignToggle.getAttribute("aria-expanded")==="true";
-    campaignToggle.setAttribute("aria-expanded",String(!expanded));
-    campaignContent.hidden=expanded;
-    campaignToggle.querySelector("span").textContent=expanded?"＋":"−";
+    const shouldOpen=campaignToggle.getAttribute("aria-expanded")!=="true";
+    campaignToggle.setAttribute("aria-expanded",String(shouldOpen));
+    campaignContent.hidden=!shouldOpen;
+    campaignContent.style.display=shouldOpen?"block":"none";
+    campaignToggle.querySelector("span").textContent=shouldOpen?"−":"＋";
+    if(shouldOpen) requestAnimationFrame(()=>campaignContent.scrollIntoView({behavior:"smooth",block:"nearest"}));
   });
   $("#re").onclick=()=>go("title");
 }
