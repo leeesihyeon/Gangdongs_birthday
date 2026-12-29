@@ -498,8 +498,8 @@ function ending(p){
   $("#re").onclick=()=>go("title");
 }
 document.getElementById("game").addEventListener("click",e=>{
-  if(e.target.closest("button,.card"))return;
-  const p=P[cur];if(!p||p.type&&p.type!=="day")return;
+  if(e.target.closest("button,.card,.ft-shell"))return;
+  const p=P[cur];if(!p||p.infoCards||p.type&&p.type!=="day")return;
   if(p.type==="day"){go(p.next);return}
   if(p.box){if(step<p.box.length-1){step++;noteShow()}else go(p.next);return}
   if(typing){finish();return}
