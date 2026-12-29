@@ -240,7 +240,7 @@ body{
 .end-header .etitle{margin:0;padding:5px 13px;border-radius:6px;box-shadow:none;font-size:clamp(18px,3vw,25px);letter-spacing:.08em;animation:none}
 .end-hero{width:100%;max-width:690px;text-align:center;padding:clamp(3px,1vh,10px) 0 0}
 .end-story{display:inline-block;color:#29466B;font-size:clamp(15px,2.3vw,19px);font-weight:700;line-height:1.5;padding:6px 13px;border:1px solid #DCE5EF;border-radius:30px;background:#fff;margin-bottom:clamp(8px,1.5vh,14px)}
-.end-hero h1{font-family:'Gowun Dodum','Pretendard','Noto Sans KR',sans-serif;color:#172B4D;font-size:clamp(24px,4.4vw,36px);font-weight:700;letter-spacing:-.055em;line-height:1.25;margin-bottom:8px}
+.end-hero h1{font-family:'Gowun Dodum','Pretendard','Noto Sans KR',sans-serif;color:#172B4D;font-size:clamp(23px,4.1vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.48;margin-bottom:8px}
 .end-lead{max-width:600px;margin:auto;color:#52647B;font-size:clamp(13px,1.9vw,16px);line-height:1.7;word-break:keep-all}
 .end-principles{width:100%;max-width:690px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .end-principle{min-width:0;background:#fff;border:1px solid #DCE5EF;border-radius:10px;padding:12px 10px;text-align:center;box-shadow:0 5px 16px rgba(23,43,77,.045)}
@@ -267,7 +267,7 @@ body{
   .end-kicker{font-size:9px}
   .end-hero{padding-top:0}
   .end-story{font-size:14px;margin-bottom:7px;padding:5px 11px}
-  .end-hero h1{font-size:clamp(23px,7vw,30px);margin-bottom:5px}
+  .end-hero h1{font-size:clamp(22px,6.7vw,28px);line-height:1.5;letter-spacing:-.02em;margin-bottom:5px}
   .end-lead{font-size:12px;line-height:1.55}
   .end-principles{gap:6px}
   .end-principle{padding:9px 6px;border-radius:8px}
@@ -293,7 +293,7 @@ body{
 
 /* Ending refinements: shared structure for ENDING 1, 2 and 3 */
 .end-hero h1 .end-title-line{display:block}
-.end-principle{display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.end-principle{display:flex;flex-direction:column;justify-content:center;align-items:center}
 .end-icon{display:none!important}
 .end-principle h2{margin:0 0 7px;font-size:clamp(12px,1.8vw,15px);line-height:1.45}
 .end-highlight{display:inline;padding:0 .08em;background:linear-gradient(transparent 57%,#DCEEFF 57%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -583,9 +583,9 @@ function ending(p){
     ? "카카오 생산자에게<br><span class=\"end-title-line\">정당한 대가가 지급되고 있을까요?</span>"
     : "작은 소비가 만드는 큰 변화.";
   const cards=n==="1"?`
-    <article class="end-principle"><h2><span class="end-highlight">공정 무역 초콜릿</span></h2><p>카카오 생산자에게 최저 수입 보장, 생산 시설 개선 지원</p></article>
-    <article class="end-principle"><h2><span class="end-highlight">6.6%</span></h2><p>일반 초콜릿 가격 중 카카오 농민에게 돌아가는 몫</p></article>
-    <article class="end-principle"><h2>가격 약 <span class="end-highlight">1.5%</span> 상승</h2><p></p></article>`: `
+    <article class="end-principle"><h2><span class="end-highlight">공정 무역 초콜릿</span></h2><p>카카오 생산자에게 최저 수입 보장<br>생산 시설 개선 지원</p></article>
+    <article class="end-principle"><h2><span class="end-highlight">6.6%</span></h2><p>일반 초콜릿 가격 중<br>카카오 농민에게 돌아가는 몫</p></article>
+    <article class="end-principle"><h2>가격 약 <span class="end-highlight">1.5%</span> 상승</h2><p>카카오 생산자에게 적절한 임금을 보장할 경우 가격 상승분</p></article>`: `
     <article class="end-principle"><h2><span class="end-highlight">공정한 거래</span></h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
     <article class="end-principle"><h2><span class="end-highlight">지속 가능한 소비</span></h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
     <article class="end-principle"><h2><span class="end-highlight">윤리적 선택</span></h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>`;
