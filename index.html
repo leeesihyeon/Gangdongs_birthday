@@ -178,9 +178,10 @@ body{
 .card:hover{border-color:#8CC8F0;transform:translateY(-2px)}
 .card img{width:30%;max-height:88px;image-rendering:auto}
 .card.on{animation:none;background:var(--pale);border:2px solid var(--sky);box-shadow:0 0 0 3px rgba(140,200,240,.18)}
-.card strong{color:var(--navy);font-weight:700}
-.card .pr{background:var(--pale);color:var(--navy);border-radius:4px;padding:2px 7px;margin:4px 0}
-.card b{color:var(--navy);background:linear-gradient(transparent 62%,var(--pale) 62%)}
+.card strong{display:block;color:var(--navy);font-weight:700;font-size:clamp(15px,2.2vw,18px);line-height:1.35;margin-bottom:7px}
+.card .pr{display:block;width:fit-content;background:transparent;color:var(--navy);border-radius:0;padding:0;margin:0 0 5px;font:inherit;font-size:clamp(15px,2.1vw,17px);font-weight:700}
+.card .feature{display:block;color:#7A8796;font-size:clamp(11px,1.65vw,13px);line-height:1.45}
+.card b{color:inherit;background:none}
 .sel .go{min-width:160px;min-height:48px}
 .note{
   border-radius:12px;padding:clamp(20px,4vw,32px);font-size:clamp(16px,2.7vw,21px);
@@ -250,10 +251,10 @@ body{
 .end-question>span{display:block;color:#4C91C3;font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:5px}
 .end-question h2{font-size:clamp(16px,2.7vw,21px);line-height:1.5;color:#172B4D;word-break:keep-all}
 .end-details{width:100%;max-width:690px;background:#fff;border:1px solid #DCE5EF;border-radius:10px;overflow:hidden}
-.end-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;color:#29466B;font-size:14px;font-weight:700}
-.end-details summary::-webkit-details-marker{display:none}
-.end-details summary span{color:#4C91C3;font-size:20px;line-height:1}
-.end-details[open] summary{border-bottom:1px solid #E8EEF5}
+.end-details-toggle{width:100%;border:0;list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:#fff;color:#29466B;font:inherit;font-size:14px;font-weight:700;text-align:left}
+.end-details-toggle span{color:#4C91C3;font-size:20px;line-height:1}
+.end-details-toggle[aria-expanded="true"]{border-bottom:1px solid #E8EEF5}
+.end-details-body[hidden]{display:none!important}
 .end-details-body{padding:clamp(12px,2.5vw,22px)}
 .end-details .art{width:100%;max-width:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:clamp(13px,1.9vw,15px);line-height:1.8}
 .end-details .art h4{display:block;width:fit-content;max-width:100%;margin:18px 0 8px;font-size:1.08em}
@@ -275,7 +276,7 @@ body{
   .end-principle p{font-size:9px;line-height:1.4}
   .end-question{padding:10px 11px}
   .end-question h2{font-size:15px;line-height:1.45}
-  .end-details summary{padding:10px 12px;font-size:13px}
+  .end-details-toggle{padding:10px 12px;font-size:13px}
   .end-details-body{padding:12px}
   .end-details .art{font-size:13px;line-height:1.75}
   .end-details .art h4{margin-top:15px}
@@ -322,6 +323,27 @@ body{
 .ft-chars{z-index:1;opacity:.68}
 @media(max-width:560px){.ft-shell{inset:6px 5px 5px}.ft-head{padding:8px 10px 7px}.ft-head h2{font-size:16px;margin-bottom:6px}.ft-progress{gap:3px}.ft-progress button{font-size:9px;padding:4px}.ft-list{padding:6px 6px 10px}.ft-card{margin-bottom:6px}.ft-top{grid-template-columns:30px 1fr;gap:6px;padding:9px 9px 7px}.ft-stats{padding:0 9px 8px 45px;gap:4px}.ft-stat{padding:4px 6px}.ft-stat b{font-size:12px}.ft-toggle{padding-left:45px;min-height:36px}.ft-copy{padding:0 9px 11px 45px;font-size:10px}.ft-flow{gap:3px;padding:6px}.ft-flow span{font-size:8px;padding:3px 4px}.ft-foot{padding:6px}.ft-next{min-height:38px}}
 @media(prefers-reduced-motion:reduce){.ft-detail{transition:none}}
+
+/* Targeted refinements: chocolate hierarchy and ENDING 1 content */
+.card .product-info{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.card .feature{word-break:keep-all}
+.end-principle{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:150px;padding:14px 11px}
+.end-principle h2{font-size:clamp(13px,1.9vw,16px);line-height:1.4;margin:0;color:#172B4D}
+.end-principle p{font-size:clamp(10px,1.5vw,12px);line-height:1.55;margin:0}
+.end-icon{width:auto;min-width:30px;height:30px;padding:0 8px;white-space:nowrap;font-size:13px;font-weight:700}
+.end-question{padding:13px 15px}
+.end-question h2{font-weight:700}
+@media(max-width:560px){
+  .card .product-info{gap:1px}
+  .card strong{font-size:14px}
+  .card .pr{font-size:14px;margin-bottom:3px}
+  .card .feature{font-size:11px}
+  .end-principle{min-height:0;padding:9px 6px;gap:4px}
+  .end-principle h2{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+  .end-principle p{font-size:9px;line-height:1.4}
+  .end-icon{min-width:24px;height:24px;padding:0 5px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -340,10 +362,10 @@ const CFG={
 /* ================================== */
 const N={han:"김한영",dong:"최강동",seo:"서페인",tea:"선생님"};
 const CH=[
- {id:"hershey",name:"허쉬 크리미 밀크초콜릿",brand:"HERSHEY'S",price:"2,000원",d:"40g · <b>부드럽고 달콤한 맛</b>"},
- {id:"ghana",name:"가나 밀크초콜릿",brand:"롯데",price:"1,700원",d:"70g · <b>국민 초콜릿</b>"},
- {id:"ferrero",name:"페레로 로쉐 (3구)",brand:"FERRERO",price:"3,500원",d:"3구 · <b>바삭한 겉, 헤이즐넛 속</b>"},
- {id:"tony",name:"토니 초콜릿",brand:"Tony's Chocolonely",price:"4,900원",d:"<b>공정무역 카카오</b>로 만든 초콜릿"}
+ {id:"hershey",name:"허쉬 크리미 밀크초콜릿",price:"2,000원",d:"부드럽고 달콤한 맛"},
+ {id:"ghana",name:"가나 밀크초콜릿",price:"1,700원",d:"국민 초콜릿"},
+ {id:"ferrero",name:"페레로로쉐 (3구)",price:"3,500원",d:"바삭한 겉, 헤이즐넛 속"},
+ {id:"tony",name:"토니 초콜릿",price:"4,900원",d:"공정무역 카카오로 만든 초콜릿"}
 ];
 const T=s=>["tea",s];
 const INFO_CARDS=[
@@ -510,7 +532,7 @@ function dayPage(){
 }
 function select(p){
   dlg.style.display="none";setBg("mart");pick=null;fx.className="layer";
-  fx.innerHTML=`<div class="sel"><h2>어떤 초콜릿을 구매할까?</h2><div class="cards">${CH.map(c=>`<div class="card" data-id="${c.id}"><img src="${IMG[c.id]}" alt=""><div><strong>${c.name}</strong><br><span class="pr">${c.price}</span><br>브랜드: ${c.brand}<br>${c.d}</div></div>`).join("")}</div><button class="btn go" disabled>선택 완료</button></div>`;
+  fx.innerHTML=`<div class="sel"><h2>어떤 초콜릿을 구매할까?</h2><div class="cards">${CH.map(c=>`<div class="card" data-id="${c.id}"><img src="${IMG[c.id]}" alt=""><div class="product-info"><strong>${c.name}</strong><span class="pr">${c.price}</span><span class="feature">${c.d}</span></div></div>`).join("")}</div><button class="btn go" disabled>선택 완료</button></div>`;
   const ok=fx.querySelector(".go");
   fx.querySelectorAll(".card").forEach(el=>el.onclick=()=>{
     fx.querySelectorAll(".card").forEach(x=>x.classList.remove("on"));
@@ -521,26 +543,36 @@ function ending(p){
   dlg.style.display="none";setBg("title");fx.className="layer";
   const n=cur.replace("end","");
   fx.innerHTML=`<main class="end-page" aria-label="게임 엔딩">
-    <header class="end-header"><div class="end-kicker">THE CHOICE MATTERS</div><div class="etitle">ENDING ${n}</div></header>
+    <header class="end-header"><div class="end-kicker">${n==="1"?"2026년 한영외국어고등학교 HR":"THE CHOICE MATTERS"}</div><div class="etitle">ENDING ${n}</div></header>
     <section class="end-hero">
       <p class="end-story">${p.msg}</p>
-      <h1>작은 소비가 만드는 큰 변화.</h1>
-      <p class="end-lead">우리가 선택하는 초콜릿 하나에도 누군가의 노동과 삶이 담겨 있습니다.<br>그 선택이 조금 더 공정한 세상을 만드는 시작이 될 수 있습니다.</p>
+      <h1>${n==="1"?"카카오 생산자에게 정당한 대가가 지급되고 있을까요?":"작은 소비가 만드는 큰 변화."}</h1>
+      ${n==="1"?"":'<p class="end-lead">우리가 선택하는 초콜릿 하나에도 누군가의 노동과 삶이 담겨 있습니다.<br>그 선택이 조금 더 공정한 세상을 만드는 시작이 될 수 있습니다.</p>'}
     </section>
     <section class="end-principles" aria-label="공정무역의 핵심 가치">
+      ${n==="1"?`
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">↔</span><h2>공정 무역 초콜릿</h2><p>카카오 생산자에게 최저 수입을 보장하고 생산 시설 개선을 지원합니다.</p></article>
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">6.6%</span><h2>약 6.6%</h2><p>일반 초콜릿 가격 중 카카오 농민에게 돌아가는 몫</p></article>
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">1.5%</span><h2>가격 약 1.5% 상승</h2><p>카카오 생산자에게 적절한 임금을 보장할 경우 소비자가 부담하는 밀크 초콜릿 가격 상승분</p></article>`:`
       <article class="end-principle"><span class="end-icon" aria-hidden="true">↔</span><h2>공정한 거래</h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
       <article class="end-principle"><span class="end-icon" aria-hidden="true">♻</span><h2>지속 가능한 소비</h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
-      <article class="end-principle"><span class="end-icon" aria-hidden="true">✓</span><h2>윤리적 선택</h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>
+      <article class="end-principle"><span class="end-icon" aria-hidden="true">✓</span><h2>윤리적 선택</h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>`}
     </section>
-    <section class="end-question"><span>ONE LAST QUESTION</span><h2>당신이라면 다음번에 어떤 초콜릿을 선택하시겠습니까?</h2></section>
-    <details class="end-details">
-      <summary>공정무역에 대해 더 알아보기 <span aria-hidden="true">＋</span></summary>
-      <div class="end-details-body">${ART}</div>
-    </details>
+    <section class="end-question"><h2>${n==="1"?"다음에 당신은 어떤 초콜릿을 선택하시겠습니까?":"당신이라면 다음번에 어떤 초콜릿을 선택하시겠습니까?"}</h2></section>
+    <div class="end-details">
+      <button type="button" class="end-details-toggle" aria-expanded="false" aria-controls="end-campaign-content">공정무역에 대해 더 알아보기 <span aria-hidden="true">＋</span></button>
+      <div class="end-details-body" id="end-campaign-content" hidden>${ART}</div>
+    </div>
     <footer class="end-footer"><button class="btn end-restart" id="re">다시하기</button></footer>
   </main>`;
-  const details=fx.querySelector(".end-details");
-  details.addEventListener("toggle",()=>{const icon=details.querySelector("summary span");icon.textContent=details.open?"−":"＋"});
+  const campaignToggle=fx.querySelector(".end-details-toggle");
+  const campaignContent=fx.querySelector(".end-details-body");
+  campaignToggle.addEventListener("click",()=>{
+    const expanded=campaignToggle.getAttribute("aria-expanded")==="true";
+    campaignToggle.setAttribute("aria-expanded",String(!expanded));
+    campaignContent.hidden=expanded;
+    campaignToggle.querySelector("span").textContent=expanded?"＋":"−";
+  });
   $("#re").onclick=()=>go("title");
 }
 document.getElementById("game").addEventListener("click",e=>{
