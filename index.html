@@ -579,25 +579,20 @@ function select(p){
 function ending(p){
   dlg.style.display="none";setBg("title");fx.className="layer";
   const n=cur.replace("end","");
-  const title=n==="1"
-    ? "카카오 생산자에게<br><span class=\"end-title-line\">정당한 대가가 지급되고 있을까요?</span>"
-    : "작은 소비가 만드는 큰 변화.";
-  const cards=n==="1"?`
+  const title="카카오 생산자에게<br><span class=\"end-title-line\">정당한 대가가 지급되고 있을까요?</span>";
+  const cards=`
     <article class="end-principle"><h2><span class="end-highlight">공정 무역 초콜릿</span></h2><p>카카오 생산자에게 최저 수입 보장<br>생산 시설 개선 지원</p></article>
     <article class="end-principle"><h2><span class="end-highlight">6.6%</span></h2><p>일반 초콜릿 가격 중<br>카카오 농민에게 돌아가는 몫</p></article>
-    <article class="end-principle"><h2>가격 약 <span class="end-highlight">1.5%</span> 상승</h2><p>카카오 생산자에게 적절한 임금을 보장할 경우 가격 상승분</p></article>`: `
-    <article class="end-principle"><h2><span class="end-highlight">공정한 거래</span></h2><p>생산자에게 정당한 대가를 지급하는 소비</p></article>
-    <article class="end-principle"><h2><span class="end-highlight">지속 가능한 소비</span></h2><p>우리의 선택이 생산자와 공동체에 미치는 영향</p></article>
-    <article class="end-principle"><h2><span class="end-highlight">윤리적 선택</span></h2><p>가격뿐만 아니라 제품이 만들어지는 과정까지 생각하는 소비</p></article>`;
+    <article class="end-principle"><h2>가격 약 <span class="end-highlight">1.5%</span> 상승</h2><p>카카오 생산자에게 적절한 임금을 보장할 경우 가격 상승분</p></article>`;
   fx.innerHTML=`<main class="end-page" aria-label="게임 엔딩">
-    <header class="end-header"><div class="end-kicker">${n==="1"?"2026년 한영외국어고등학교 HR":"THE CHOICE MATTERS"}</div><div class="etitle">ENDING ${n}</div></header>
+    <header class="end-header"><div class="end-kicker">${n==="1"?"2026년 한영외국어고등학교 HR":"2026년 한영외국어고등학교 HR"}</div><div class="etitle">ENDING ${n}</div></header>
     <section class="end-hero">
       <p class="end-story">${p.msg}</p>
       <h1>${title}</h1>
-      ${n==="1"?"":'<p class="end-lead">우리가 선택하는 초콜릿 하나에도 누군가의 노동과 삶이 담겨 있습니다.<br>그 선택이 조금 더 공정한 세상을 만드는 시작이 될 수 있습니다.</p>'}
+
     </section>
     <section class="end-principles" aria-label="공정무역의 핵심 가치">${cards}</section>
-    <section class="end-question"><h2>${n==="1"?"다음에 당신은 어떤 초콜릿을 선택하시겠습니까?":"당신이라면 다음번에 어떤 초콜릿을 선택하시겠습니까?"}</h2></section>
+    <section class="end-question"><h2>${n==="1"?"다음에 당신은 어떤 초콜릿을 선택하시겠습니까?":"다음에 당신은 어떤 초콜릿을 선택하시겠습니까?"}</h2></section>
     <div class="end-details">
       <button type="button" class="end-details-toggle" aria-expanded="false" aria-controls="end-campaign-content">공정무역에 대해 더 알아보기 <span aria-hidden="true">＋</span></button>
       <div class="end-details-body" id="end-campaign-content" style="display:none">${ART}</div>
