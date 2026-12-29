@@ -231,6 +231,39 @@ body{
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
+/* Fair-trade interactive information cards */
+.ft-shell{position:absolute;z-index:3;inset:9px 9px 7px;display:flex;flex-direction:column;min-height:0;background:rgba(243,247,252,.98);border:1px solid #DCE5EF;border-radius:12px;box-shadow:0 12px 30px rgba(23,43,77,.14);overflow:hidden}
+.ft-head{padding:10px 14px 8px;background:#fff;border-bottom:1px solid #DCE5EF}
+.ft-kicker{font-size:10px;letter-spacing:.13em;font-weight:700;color:#6482A5}
+.ft-head h2{font-size:clamp(16px,2.5vw,21px);color:#172B4D;margin:3px 0 8px}
+.ft-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ft-progress button{border:0;border-radius:5px;background:#EAF0F6;color:#60738A;padding:5px 6px;font:inherit;font-size:10px;line-height:1.3;text-align:left}
+.ft-progress button b{display:block;font-size:12px}
+.ft-progress button.active,.ft-progress button.done{background:#DCEEFF;color:#172B4D}
+.ft-list{overflow:auto;min-height:0;flex:1;padding:9px 10px 14px;overscroll-behavior:contain}
+.ft-card{background:#fff;border:1px solid #DCE5EF;border-radius:9px;margin-bottom:8px;overflow:hidden;box-shadow:0 3px 11px rgba(23,43,77,.04)}
+.ft-card.open{border-color:#8CC8F0;box-shadow:0 5px 16px rgba(23,43,77,.08)}
+.ft-top{display:grid;grid-template-columns:38px 1fr;gap:9px;padding:12px 12px 8px}
+.ft-no{font-size:13px;font-weight:700;color:#4C91C3}
+.ft-card h3{font-size:clamp(15px,2.2vw,18px);color:#172B4D;margin:0 0 4px}
+.ft-intro{font-size:11px;line-height:1.5;color:#5A6B80}
+.ft-stats{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 10px 59px}
+.ft-stat{background:#F3F7FC;border:1px solid #E2EAF3;border-radius:5px;padding:5px 8px}
+.ft-stat small{display:block;color:#64758B;font-size:9px}.ft-stat b{display:block;color:#172B4D;font-size:13px}
+.ft-toggle{width:100%;min-height:38px;padding:7px 12px 7px 59px;border:0;border-top:1px solid #E8EEF5;background:#FAFCFF;color:#29466B;font:inherit;font-size:11px;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.ft-toggle:after{content:"＋";font-size:16px;color:#4C91C3}.ft-card.open .ft-toggle:after{content:"−"}
+.ft-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.ft-card.open .ft-detail{grid-template-rows:1fr}.ft-detail-inner{overflow:hidden}
+.ft-copy{padding:0 13px 14px 59px;font-size:11px;line-height:1.72;color:#33465C}.ft-copy p{margin:8px 0}.ft-copy strong{color:#172B4D;background:linear-gradient(transparent 62%,#DCEEFF 62%)}.ft-copy h4{font-size:12px;color:#172B4D;margin:13px 0 4px}
+.ft-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px;margin:8px 0;background:#F3F7FC;border-radius:6px}.ft-flow span{padding:4px 6px;background:#fff;border:1px solid #DCE5EF;border-radius:4px;color:#29466B;font-size:9px}.ft-flow i{font-style:normal;color:#8CC8F0;font-weight:700}
+.ft-bars{display:grid;gap:8px;margin:10px 0;padding:10px;background:#F3F7FC;border-radius:7px}.ft-bars label{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}.ft-bars label b{color:#172B4D}.ft-bars span,.ft-price i{display:block;height:7px;background:#E0E9F3;border-radius:8px;overflow:hidden}.ft-bars span i{display:block;height:100%;background:#8CC8F0;border-radius:8px;min-width:5px}
+.ft-rule{padding:8px 10px;margin:6px 0;background:#F3F7FC;border-left:3px solid #8CC8F0;border-radius:4px}.ft-rule>b{color:#172B4D;font-size:11px}.ft-rule p{margin:3px 0}
+.ft-highlight{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;background:#172B4D;color:#fff;border-radius:7px}.ft-highlight>b{font-size:27px;color:#8CC8F0;white-space:nowrap}.ft-highlight span{font-size:10px;line-height:1.5}
+.ft-price{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.ft-price>div{padding:9px;background:#F3F7FC;border:1px solid #E2EAF3;border-radius:6px}.ft-price span{display:block;font-size:10px;color:#5A6B80}.ft-price b{display:block;font-size:21px;color:#172B4D;margin:3px 0 6px}.ft-price i{height:6px}.ft-price em{display:block;height:100%;background:#8CC8F0;border-radius:8px}
+.ft-question{margin-top:12px;padding:12px;background:#DCEEFF;border-left:3px solid #4C91C3;border-radius:7px;color:#172B4D;font-weight:700;line-height:1.65}
+.ft-foot{padding:8px 10px;background:#fff;border-top:1px solid #DCE5EF}.ft-next{width:100%;min-height:40px;border:1px solid #172B4D;border-radius:6px;background:#172B4D;color:#fff;font:inherit;font-weight:700;font-size:12px}.ft-next:disabled{background:#E8EDF3;border-color:#DCE5EF;color:#8A98A9}
+.ft-chars{z-index:1;opacity:.68}
+@media(max-width:560px){.ft-shell{inset:6px 5px 5px}.ft-head{padding:8px 10px 7px}.ft-head h2{font-size:16px;margin-bottom:6px}.ft-progress{gap:3px}.ft-progress button{font-size:9px;padding:4px}.ft-list{padding:6px 6px 10px}.ft-card{margin-bottom:6px}.ft-top{grid-template-columns:30px 1fr;gap:6px;padding:9px 9px 7px}.ft-stats{padding:0 9px 8px 45px;gap:4px}.ft-stat{padding:4px 6px}.ft-stat b{font-size:12px}.ft-toggle{padding-left:45px;min-height:36px}.ft-copy{padding:0 9px 11px 45px;font-size:10px}.ft-flow{gap:3px;padding:6px}.ft-flow span{font-size:8px;padding:3px 4px}.ft-foot{padding:6px}.ft-next{min-height:38px}}
+@media(prefers-reduced-motion:reduce){.ft-detail{transition:none}}
 </style>
 </head>
 <body>
@@ -255,6 +288,14 @@ const CH=[
  {id:"tony",name:"토니 초콜릿",brand:"Tony's Chocolonely",price:"4,900원",d:"<b>공정무역 카카오</b>로 만든 초콜릿"}
 ];
 const T=s=>["tea",s];
+const INFO_CARDS=[
+{id:"01",title:"카카오는 어디에서 올까?",intro:"초콜릿의 시작은 카카오 농가입니다. 일반 무역과 공정무역의 차이는 생산자와 구매자 사이의 거래 조건에 있습니다.",stats:[["주요 생산국","코트디부아르 · 가나"],["핵심 차이","거래 조건"]],
+details:`<p>초콜릿의 주원료인 <strong>카카오</strong>는 주로 <strong>코트디부아르와 가나</strong> 등 서아프리카 국가에서 생산됩니다.</p><h4>일반적인 유통 과정</h4><div class="ft-flow"><span>카카오 농민</span><i>→</i><span>중간 수출업체</span><i>→</i><span>가공업체</span><i>→</i><span>제조기업</span><i>→</i><span>소비자</span></div><p>일반적인 초콜릿은 카카오 농민이 수확한 원두를 중간 수출업체에 판매하고, 이후 가공업체와 초콜릿 제조기업을 거쳐 소비자에게 전달됩니다.</p><h4>공정무역은 무엇이 다를까요?</h4><p>공정무역에서는 생산자 협동조합 등을 통한 거래를 장려하고, 인증 기준에 따라 <strong>최저가격을 보장</strong>하며 <strong>공정무역 프리미엄</strong>을 추가로 지급합니다.</p><p>즉, 카카오가 이동하는 경로 자체보다 생산자에게 대가를 지급하는 방식과 거래 조건에 차이가 있습니다.</p>`},
+{id:"02",title:"농민에게 돌아가는 몫은?",intro:"초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 6.6%입니다. 공정무역은 여러 제도를 통해 이 불균형을 개선하고자 합니다.",stats:[["카카오 농민","약 6.6%"],["제조업체","약 35.2%"],["소매업체","약 44.2%"],["농가 수익 연구","165.8% 높게"]],
+details:`<p>초콜릿 산업의 가치 배분 자료에 따르면 최종 초콜릿 가격 중 카카오 농민에게 돌아가는 몫은 약 <strong>6.6%</strong>입니다. 제조업체는 약 <strong>35.2%</strong>, 소매업체는 약 <strong>44.2%</strong>를 차지합니다.</p><div class="ft-bars"><div><label>카카오 농민 <b>6.6%</b></label><span><i style="width:6.6%"></i></span></div><div><label>제조업체 <b>35.2%</b></label><span><i style="width:35.2%"></i></span></div><div><label>소매업체 <b>44.2%</b></label><span><i style="width:44.2%"></i></span></div></div><h4>공정무역의 두 가지 제도</h4><div class="ft-rule"><b>01 · 최저가격 보장</b><p>국제 카카오 가격이 하락하더라도 생산자에게 일정 수준의 가격을 보장합니다.</p></div><div class="ft-rule"><b>02 · 공정무역 프리미엄</b><p>판매 대금 외에 추가 금액을 생산자 협동조합에 지급합니다. 이 돈은 농업시설 개선, 교육, 의료 등 <strong>공동체 발전</strong>에 활용됩니다.</p></div><h4>가나대학교 ISSER 연구 결과</h4><div class="ft-highlight"><b>165.8%</b><span>공정무역 인증 농가의 농업 수익이 비교 대상 일반 농가보다 높게 나타난 수치</span></div><p>다만 생산성 향상과 협동조합 지원 등 여러 요인이 함께 작용한 결과라는 점은 고려해야 합니다.</p>`},
+{id:"03",title:"공정무역 초콜릿은 정말 비쌀까?",intro:"생산자에게 생활임금 수준의 소득을 보장할 때, EU 집행위원회는 소비자가격의 상승 폭을 제한적으로 추정했습니다.",stats:[["밀크 초콜릿","약 1.5% 상승"],["다크 초콜릿","약 2.0% 상승"]],
+details:`<h4>EU 집행위원회 연구 결과</h4><p>카카오 노동자에게 생활임금 정도의 소득을 준다면, 밀크 초콜릿 소비자가격은 약 <strong>1.5%</strong>, 다크 초콜릿은 약 <strong>2.0%</strong> 상승하는 것으로 추정했습니다.</p><div class="ft-price"><div><span>밀크 초콜릿</span><b>+1.5%</b><i><em style="width:50%"></em></i></div><div><span>다크 초콜릿</span><b>+2.0%</b><i><em style="width:66.67%"></em></i></div></div><h4>이 수치의 의미와 한계</h4><p>이는 생산자에게 더 나은 소득을 보장하는 것이 최종 소비자가격에 미치는 영향을 보여주는 <strong>추정치</strong>입니다. 실제 시장에서 관찰된 공정무역 제품과 일반 제품의 가격 차이를 측정한 수치는 아닙니다.</p><p>우리는 초콜릿을 구매하면서 브랜드와 포장, 유통에 들어가는 비용은 자연스럽게 지불합니다. 그런데 정작 카카오를 재배하는 농민에게 <strong>정당한 대가</strong>를 지급하기 위한 비용은 비싸다고 느끼고 있지는 않을까요?</p><div class="ft-question">어쩌면 공정무역 초콜릿이 비싼 게 아니라, 지금까지 우리가 구매해 온 초콜릿이 생산자에게 충분한 대가를 지급하지 않은 채 저렴하게 판매되어 온 것은 아닐까요?</div>`}
+];
 const SECS=[
  {h:"카카오는 어디에서 올까?",s:[
   "한영아, 우리가 먹는 초콜릿의 주원료인 <mark>카카오</mark>는 주로 <mark>코트디부아르와 가나</mark> 등 서아프리카 국가에서 생산돼.",
@@ -297,7 +338,7 @@ const P={
  d6:{type:"day",next:"p6"},
  p6:{bg:"school",chars:["han","dong"],L:[["han","강동아! 이거 내 선물이야~"],["dong","초콜릿? 고마워~"]],next:"p7"},
  p7:{bg:"school",chars:["han","tea","dong"],L:[T("생일 축하해, 강동아."),T("그런데 이건… 초콜릿이네?"),T("공정 무역 초콜릿에 대해 알고 있니?")],next:"p7b"},
- p7b:{bg:"school",box:NOTE,next:"p8"},
+ p7b:{bg:"school",chars:["han","tea","dong"],infoCards:true,next:"p8"},
  p8:{bg:"school",chars:["han","tea","dong"],L:[["han","그럼… 내 초콜릿은 공정 무역 초콜릿이 아닌 거네…"],T("앞으로 물건을 선택할 때 공정 무역 제품을 위주로 소비해봅시다~")],next:"p9"},
  p9:{bg:"dream",shake:1,chars:["han"],L:[["han","뭐지….. 갑자기 주변이 시끄러운데…..?"]],next:"p10"},
  p10:{bg:"house",chars:["han"],L:[["han","헉!! 꿈이다…"],["han","내일 강동이 생일이네…. 다시 초콜릿 사러 가야겠다."]],next:"p11"},
@@ -361,6 +402,7 @@ function go(id){
   if(p.type==="day")return dayPage();
   if(p.type==="select")return select(p);
   if(p.type==="end")return ending(p);
+  if(p.infoCards)return infoCardsPage(p);
   if(p.box)return noteStart(p);
   dlg.style.display="";
   if(p.vid){
@@ -404,6 +446,33 @@ function noteShow(){
   w.classList.remove("in");void w.offsetWidth;w.classList.add("in");
   $("#nh").textContent=it.h;$("#nt").innerHTML=it.t;$("#nc").textContent=`▼  ${step+1} / ${p.box.length}`;
 }
+function infoCardsPage(p){
+  dlg.style.display="none";setBg(p.bg);fx.className="layer";
+  const chars=p.chars?'<div class="chars ft-chars">'+p.chars.map(sprite).join("")+'</div>':"";
+  fx.innerHTML=chars+`
+  <section class="ft-shell" aria-label="공정무역 설명">
+    <header class="ft-head"><div class="ft-kicker">A CLOSER LOOK · FAIR TRADE</div><h2>초콜릿 한 조각에 담긴 이야기</h2>
+      <nav class="ft-progress" aria-label="설명 진행 단계">${INFO_CARDS.map((s,i)=>`<button type="button" data-ft-progress="${i}" class="${i===0?"active":""}"><b>${s.id}</b>${s.title}</button>`).join("")}</nav>
+    </header>
+    <div class="ft-list">${INFO_CARDS.map((s,i)=>`
+      <article class="ft-card ${i===0?"open":""}" data-ft-card="${i}">
+        <div class="ft-top"><div class="ft-no">${s.id}</div><div><h3>${s.title}</h3><p class="ft-intro">${s.intro}</p></div></div>
+        <div class="ft-stats">${s.stats.map(v=>`<div class="ft-stat"><small>${v[0]}</small><b>${v[1]}</b></div>`).join("")}</div>
+        <button type="button" class="ft-toggle" aria-expanded="${i===0}">자세히 알아보기</button>
+        <div class="ft-detail"><div class="ft-detail-inner"><div class="ft-copy">${s.details}</div></div></div>
+      </article>`).join("")}</div>
+    <footer class="ft-foot"><button type="button" class="ft-next" disabled>3개 카드를 모두 확인해 주세요</button></footer>
+  </section>`;
+  const viewed=new Set([0]);let active=0;
+  const cards=[...fx.querySelectorAll("[data-ft-card]")],steps=[...fx.querySelectorAll("[data-ft-progress]")],next=fx.querySelector(".ft-next");
+  function paint(){cards.forEach((c,i)=>{const open=i===active;c.classList.toggle("open",open);c.querySelector(".ft-toggle").setAttribute("aria-expanded",String(open));c.querySelector(".ft-toggle").textContent=open?"자세히 접기":"자세히 알아보기"});steps.forEach((b,i)=>{b.classList.toggle("active",i===active);b.classList.toggle("done",viewed.has(i))});next.disabled=viewed.size!==INFO_CARDS.length;next.textContent=next.disabled?"3개 카드를 모두 확인해 주세요":"설명 마치고 다음 장면으로"}
+  function open(i){active=i;viewed.add(i);paint();cards[i].scrollIntoView({behavior:"smooth",block:"nearest"})}
+  cards.forEach((c,i)=>c.querySelector(".ft-toggle").addEventListener("click",()=>{if(active===i){active=-1;paint()}else open(i)}));
+  steps.forEach(b=>b.addEventListener("click",()=>open(Number(b.dataset.ftProgress))));
+  next.addEventListener("click",()=>{if(viewed.size===INFO_CARDS.length)go(p.next)});
+  paint();
+}
+
 function title(){
   dlg.style.display="none";setBg("title");fx.className="layer";
   fx.innerHTML=`<div class="mid">${sprite("han")}<h1>${CFG.title}</h1><button class="btn blink" id="start">게임 시작하기</button></div><div class="foot">2026년 한영외국어고등학교 HR</div>`;
